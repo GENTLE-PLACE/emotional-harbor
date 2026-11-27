@@ -202,12 +202,15 @@ function readingMinutes(text) {
 // внутрь тегов не может попасть ничего постороннего из текста поста.
 const bold = (html) => html.replace(/\*\*(\S(?:[\s\S]*?\S)?)\*\*/g, '<strong>$1</strong>');
 
-// Ссылка: [текст](адрес). Тоже после экранирования.
+// Ссылка: [текст](адрес). Суффикс {target=_blank} открывает новую вкладку.
 // Пропускаем только http(s) и адреса от корня сайта — на случай, если
 // в текст когда-нибудь попадёт что-то вроде javascript:.
 const link = (html) => html.replace(
-    /\[([^\]]+)\]\((\/[^\s)]*|https?:\/\/[^\s)]+)\)/g,
-    (whole, label, href) => `<a href="${href}">${label}</a>`,
+    /\[([^\]]+)\]\((\/[^\s)]*|https?:\/\/[^\s)]+)\)(\{target=_blank\})?/g,
+    (_, label, href, newTab) => {
+        const attributes = newTab ? ' target="_blank" rel="noopener"' : '';
+        return `<a href="${href}"${attributes}>${label}</a>`;
+    },
 );
 
 // Курсив: *вот так*. Идёт строго ПОСЛЕ жирного — к этому моменту все
@@ -246,7 +249,7 @@ function makeExcerpt(text, limit = 180) {
         .filter((line) => !line.trim().startsWith('## '))
         .join(' ')
         .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+        .replace(/\[([^\]]+)\]\([^)]*\)(?:\{target=_blank\})?/g, '$1')
         .replace(/\*\*/g, '')
         .replace(/(?<!\*)\*(\S(?:[^*]*\S)?)\*(?!\*)/g, '$1')
         .replace(/\s+/g, ' ')

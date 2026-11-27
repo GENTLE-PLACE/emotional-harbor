@@ -973,9 +973,14 @@ el('imageFile').addEventListener('change', async () => {
 // Те же правила разметки, что у сборщика страниц: пустая строка — абзац,
 // ## часть, ### подзаголовок, - список, 1. список, > цитата, **жирный**.
 function renderMarkup(text) {
-    const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     const inline = (s) => escape(s)
-        .replace(/\[([^\]]+)\]\((\/[^\s)]*|https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>')
+        .replace(/\[([^\]]+)\]\((\/[^\s)]*|https?:\/\/[^\s)]+)\)(\{target=_blank\})?/g,
+            (_, label, href, newTab) => {
+                const attributes = newTab ? ' target="_blank" rel="noopener"' : '';
+                return `<a href="${href}"${attributes}>${label}</a>`;
+            })
         .replace(/\*\*(\S(?:[\s\S]*?\S)?)\*\*/g, '<strong>$1</strong>')
         .replace(/(?<!\*)\*(\S(?:[^*]*\S)?)\*(?!\*)/g, '<em>$1</em>');
     let leadUsed = false;
