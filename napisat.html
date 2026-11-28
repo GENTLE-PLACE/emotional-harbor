@@ -284,7 +284,19 @@
         .preview ul, .preview ol { margin: 0 0 20px 22px; }
         .preview li { margin-bottom: 8px; }
         .preview strong { font-weight: 500; }
-        .preview a { color: var(--pink); }
+        .preview a {
+            color: var(--brown-mid);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            text-decoration-color: rgba(154, 112, 80, 0.3);
+            transition: color 0.2s ease, text-decoration-color 0.2s ease;
+        }
+
+        .preview a:hover {
+            color: var(--pink);
+            text-decoration-color: rgba(232, 122, 156, 0.5);
+        }
+
         .preview .external-link::after {
             content: "↗";
             content: "↗" / " (внешняя ссылка)";
