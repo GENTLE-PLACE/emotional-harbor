@@ -2342,6 +2342,7 @@ function renderCard(post) {
 // ---------- страницы ----------
 
 function renderList(posts) {
+    const description = 'Здесь я пишу о том, как мы чувствуем, об эмоциональной гигиене и о том, почему это важно. Ищу ответы в научных исследованиях и историях человеческих жизней.';
     const cards = posts.length
         ? `<div class="cards">
 ${posts.map((p, i) => `            <a class="card${collectImages(p.text)[0] ? ' card--shot' : ''}" href="${SITE}/${OUT_DIR}/${p.slug}.html">${collectImages(p.text)[0] ? `
@@ -2364,7 +2365,7 @@ ${p.category ? `
 
     return `${head({
         title: 'Про чувства · Эмоциональная Гавань',
-        description: 'Здесь я пишу о том, как мы чувствуем, об эмоциональной гигиене и почему это важно. Блог Эмоциональной Гавани.',
+        description,
         url: `${SITE}/blog.html`,
     })}
 
@@ -2376,7 +2377,7 @@ ${siteHead(false)}
                 <span class="pt-line pt-line--strict">Про</span>
                 <span class="pt-line pt-marker"><span class="pt-init f-pink">Ч</span><span class="f-unb">у</span><span class="f-cav pt-tight">в</span><span class="f-unb f-pink">с</span><span class="f-lora">т</span><span class="f-unb">в</span><span class="f-lora">а</span></span>
             </h1>
-            <p class="page-sub">Здесь я пишу о том, как мы чувствуем, об эмоциональной гигиене и о том, почему это важно. Ищу ответы в научных исследованиях и историях человеческих жизней.</p>
+            <p class="page-sub">${esc(description)}</p>
         </header>
 
         <div class="rule"></div>
