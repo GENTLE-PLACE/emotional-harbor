@@ -2376,7 +2376,7 @@ ${siteHead(false)}
                 <span class="pt-line pt-line--strict">Про</span>
                 <span class="pt-line pt-marker"><span class="pt-init f-pink">Ч</span><span class="f-unb">у</span><span class="f-cav pt-tight">в</span><span class="f-unb f-pink">с</span><span class="f-lora">т</span><span class="f-unb">в</span><span class="f-lora">а</span></span>
             </h1>
-            <p class="page-sub">Здесь я пишу о том, как мы чувствуем, об эмоциональной гигиене и почему это важно.</p>
+            <p class="page-sub">Здесь я пишу о том, как мы чувствуем, об эмоциональной гигиене и о том, почему это важно. Ищу ответы в научных исследованиях и историях человеческих жизней.</p>
         </header>
 
         <div class="rule"></div>
