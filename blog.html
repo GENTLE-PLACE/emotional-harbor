@@ -759,6 +759,18 @@
 
         .post-body a:hover { border-bottom-color: var(--pink); }
 
+        .post-body .external-link::after {
+            content: "↗";
+            content: "↗" / " (внешняя ссылка)";
+            margin-inline-start: .24em;
+            font-family: system-ui, sans-serif;
+            font-size: .9em;
+            font-style: normal;
+            font-weight: 600;
+            vertical-align: .06em;
+            color: var(--brown-mid);
+        }
+
         /* Лид — первый абзац. Отдельной пометки в тексте не требует. */
         .post-body .lead {
             font-family: 'Lora', serif;

@@ -757,6 +757,18 @@
 
         .post-body a:hover { border-bottom-color: var(--pink); }
 
+        .post-body .external-link::after {
+            content: "↗";
+            content: "↗" / " (внешняя ссылка)";
+            margin-inline-start: .24em;
+            font-family: system-ui, sans-serif;
+            font-size: .9em;
+            font-style: normal;
+            font-weight: 600;
+            vertical-align: .06em;
+            color: var(--brown-mid);
+        }
+
         /* Лид — первый абзац. Отдельной пометки в тексте не требует. */
         .post-body .lead {
             font-family: 'Lora', serif;
@@ -1473,7 +1485,7 @@
             <p>Кресла тут ни при чём. Ни при чём и чашка.</p>
             <p>Дональд Норман пересказывает это исследование в книге «Эмоциональный дизайн» и делает из него простой вывод: нас привязывает не сама вещь, а то, что она в себе держит. Поэтому любить некрасивую вещь так же естественно, как не любить красивую.</p>
             <aside class="note">
-                <div class="note__title"><a href="https://www.cambridge.org/core/books/abs/meaning-of-things/most-cherished-objects-in-the-home/3ED3BAAD101C408C9E61E905D2ABF657" target="_blank" rel="noopener">Особенные вещи</a> · Чиксентмихайи &amp; Рохберг-Халтон, 1981</div>
+                <div class="note__title"><a href="https://www.cambridge.org/core/books/abs/meaning-of-things/most-cherished-objects-in-the-home/3ED3BAAD101C408C9E61E905D2ABF657" target="_blank" rel="noopener" class="external-link">Особенные вещи</a> · Чиксентмихайи &amp; Рохберг-Халтон, 1981</div>
                 <p>Чаще всего особенной называли мебель, её вспомнил каждый третий. Дальше шли картины, фотографии, книги. Посуда тоже попала в первую десятку: чашки, тарелки, сервизы назвал примерно каждый седьмой. И почти никто не ценил их за то, что из них удобно есть и пить. Дети чаще выбирали то, чем можно что-то делать: музыкальный центр, стол, за которым хорошо играть. Взрослые и старшие выбирали то, что связывает их с другими людьми.</p>
             </aside>
             <h2 id="chast-2">Даже то, что никто не любит</h2>

@@ -285,6 +285,17 @@
         .preview li { margin-bottom: 8px; }
         .preview strong { font-weight: 500; }
         .preview a { color: var(--pink); }
+        .preview .external-link::after {
+            content: "↗";
+            content: "↗" / " (внешняя ссылка)";
+            margin-inline-start: .24em;
+            font-family: system-ui, sans-serif;
+            font-size: .9em;
+            font-style: normal;
+            font-weight: 600;
+            vertical-align: .06em;
+            color: var(--brown-mid);
+        }
         .preview em { font-style: italic; }
         .preview .task {
             margin: 24px 0;
@@ -973,11 +984,22 @@ el('imageFile').addEventListener('change', async () => {
 // Те же правила разметки, что у сборщика страниц: пустая строка — абзац,
 // ## часть, ### подзаголовок, - список, 1. список, > цитата, **жирный**.
 function renderMarkup(text) {
+    const site = new URL('https://emotional-harbor.ru');
     const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     const inline = (s) => escape(s)
         .replace(/\[([^\]]+)\]\((\/[^\s)]*|https?:\/\/[^\s)]+)\)/g,
-            '<a href="$2" target="_blank" rel="noopener">$1</a>')
+            (_match, label, href) => {
+                let external = '';
+                try {
+                    if (new URL(href, site).hostname !== site.hostname) {
+                        external = ' class="external-link"';
+                    }
+                } catch {
+                    // Некорректный адрес не должен прерывать предпросмотр.
+                }
+                return `<a href="${href}" target="_blank" rel="noopener"${external}>${label}</a>`;
+            })
         .replace(/\*\*(\S(?:[\s\S]*?\S)?)\*\*/g, '<strong>$1</strong>')
         .replace(/(?<!\*)\*(\S(?:[^*]*\S)?)\*(?!\*)/g, '<em>$1</em>');
     let leadUsed = false;

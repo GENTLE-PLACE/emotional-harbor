@@ -21,6 +21,7 @@ import { join } from 'node:path';
 
 const API = 'https://blog.emotional-harbor.ru/posts';
 const SITE = 'https://emotional-harbor.ru';
+const SITE_HOST = new URL(SITE).hostname;
 const OUT_DIR = 'blog';
 
 // ---------- вспомогательное ----------
@@ -207,7 +208,17 @@ const bold = (html) => html.replace(/\*\*(\S(?:[\s\S]*?\S)?)\*\*/g, '<strong>$1<
 // в текст когда-нибудь попадёт что-то вроде javascript:.
 const link = (html) => html.replace(
     /\[([^\]]+)\]\((\/[^\s)]*|https?:\/\/[^\s)]+)\)/g,
-    '<a href="$2" target="_blank" rel="noopener">$1</a>',
+    (_match, label, href) => {
+        let external = '';
+        try {
+            if (new URL(href, SITE).hostname !== SITE_HOST) {
+                external = ' class="external-link"';
+            }
+        } catch {
+            // Некорректный адрес не должен прерывать сборку статьи.
+        }
+        return `<a href="${href}" target="_blank" rel="noopener"${external}>${label}</a>`;
+    },
 );
 
 // Курсив: *вот так*. Идёт строго ПОСЛЕ жирного — к этому моменту все
@@ -1150,6 +1161,18 @@ const CSS = `    <style>
         }
 
         .post-body a:hover { border-bottom-color: var(--pink); }
+
+        .post-body .external-link::after {
+            content: "↗";
+            content: "↗" / " (внешняя ссылка)";
+            margin-inline-start: .24em;
+            font-family: system-ui, sans-serif;
+            font-size: .9em;
+            font-style: normal;
+            font-weight: 600;
+            vertical-align: .06em;
+            color: var(--brown-mid);
+        }
 
         /* Лид — первый абзац. Отдельной пометки в тексте не требует. */
         .post-body .lead {
